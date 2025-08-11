@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+
+    var clubNames = new List<SelectListItem>
+{
+        new SelectListItem { Text = "Blue Sky", Value = "Blue Sky" },
+        new SelectListItem { Text = "Rotary", Value = "Rotary" },
+        new SelectListItem { Text = "Red Hat", Value = "Red Hat" },
+        new SelectListItem { Text = "Spicy", Value = "Spicy" }
+    };
+}
+
+<h2>Register a new Mmeber </h2>
+@using (Html.BeginForm("DoRegister", "Home", FormMethod.Post))
+{
+    <label>Name</label>
+    <br />
+    @Html.TextBox("Name", null, new { @class = "form-control" });
+    <br />
+    <label>ClubName</label>
+    <br />
+    @Html.DropDownList("ClubName", clubNames, "Select a club", new { @class = "form-control" });
+    <br />
+    <label>Age</label>
+    @Html.TextBox("Age", null, new { @class = "form-control", @type = "number" });
+    <br />
+    <label>Fees</label>
+    @Html.TextBox("Fee", null, new { @class = "form-control", @type = "number" });
+    <br />
+    <button type="submit">Add</button>
+}
+

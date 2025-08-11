@@ -1,0 +1,24 @@
+﻿
+@{
+    ViewBag.Title = "Update";
+    var clubNames = new List<SelectListItem>
+{
+        new SelectListItem { Text = "Blue Sky", Value = "Blue Sky" },
+        new SelectListItem { Text = "Rotary", Value = "Rotary" },
+        new SelectListItem { Text = "Red Hat", Value = "Red Hat" },
+        new SelectListItem { Text = "Spicy", Value = "Spicy" }
+    };
+}
+
+<h2>Update</h2>
+@using (Html.BeginForm("DoUpdate", "Home", FormMethod.Post))
+{
+    <label>ID</label>
+    <br />
+    @Html.TextBox("id", null, new { @class = "form-control", @type = "number" });
+    <label>Name</label>
+    <br />
+    @Html.TextBox("Name", null, new { @class = "form-control", @type = "text" });
+    <br />
+    <button type="submit">Save</button>
+}
